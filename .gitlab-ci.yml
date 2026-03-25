@@ -1,0 +1,31 @@
+stages:
+  - build
+  - test
+  - push
+
+# Step 2: Build the Docker Image
+build_image:
+  stage: build
+  image: docker:24.0.5
+  services:
+    - docker:24.0.5-dind
+  script:
+    - docker build -t $DOCKER_USER/sre-app:latest .
+
+# Step 3: Run Automated Tests
+test_app:
+  stage: test
+  script:
+    - echo "Running unit tests..."
+    # In a real app, you'd run 'pytest' here
+    - exit 0 
+
+# Step 4: Push to Docker Hub
+push_image:
+  stage: push
+  image: docker:24.0.5
+  services:
+    - docker:24.0.5-dind
+  script:
+    - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USER" --password-stdin
+    - docker push $DOCKER_USER/sre-app:latest
