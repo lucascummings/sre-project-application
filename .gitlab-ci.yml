@@ -7,9 +7,9 @@ pipeline_execution:
   services:
     - docker:24.0.5-dind
   script:
-    - echo "--- Phase 1: Logging into Docker Hub ---"
+    - echo "Starting Phase 1"
     - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USER" --password-stdin
-    - echo "--- Phase 2: Building the Image ---"
+    - echo "Starting Phase 2"
     - docker build -t ${DOCKER_USER}/sre-app:latest .
-    - echo "--- Phase 3: Pushing to Registry ---"
+    - echo "Starting Phase 3"
     - docker push ${DOCKER_USER}/sre-app:latest
