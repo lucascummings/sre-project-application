@@ -1,15 +1,38 @@
 stages:
-  - ci_process
+  - build
+  - test
+  - push
 
-pipeline_execution:
-  stage: ci_process
+# Step 2: Build
+build_job:
+  stage: build
   image: docker:24.0.5
   services:
     - docker:24.0.5-dind
   script:
-    - echo "Starting Phase 1"
-    - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USER" --password-stdin
-    - echo "Starting Phase 2"
     - docker build -t ${DOCKER_USER}/sre-app:latest .
-    - echo "Starting Phase 3"
+    - echo "Build successful!"
+
+# Step 3: Test
+test_job:
+  stage: test
+  image: docker:24.0.5
+  services:
+    - docker:24.0.5-dind
+  script:
+    - docker build -t ${DOCKER_USER}/sre-app:latest .
+    - echo "Running container health check..."
+    - docker run --rm ${DOCKER_USER}/sre-app:latest python --version
+    - echo "Tests passed!"
+
+# Step 4: Push
+push_job:
+  stage: push
+  image: docker:24.0.5
+  services:
+    - docker:24.0.5-dind
+  script:
+    - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USER" --password-stdin
+    - docker build -t ${DOCKER_USER}/sre-app:latest .
     - docker push ${DOCKER_USER}/sre-app:latest
+    - echo "Image successfully pushed to Docker Hub!"
