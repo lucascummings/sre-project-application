@@ -1,31 +1,20 @@
 stages:
-  - build
-  - test
-  - push
+  - ci_process
 
-# Step 2: Build the Docker Image
-build_image:
-  stage: build
+pipeline_execution:
+  stage: ci_process
   image: docker:24.0.5
   services:
     - docker:24.0.5-dind
   script:
-    - docker build -t $DOCKER_USER/sre-app:latest .
-
-# Step 3: Run Automated Tests
-test_app:
-  stage: test
-  script:
-    - echo "Running unit tests..."
-    # In a real app, you'd run 'pytest' here
-    - exit 0 
-
-# Step 4: Push to Docker Hub
-push_image:
-  stage: push
-  image: docker:24.0.5
-  services:
-    - docker:24.0.5-dind
-  script:
+    - echo "--- Phase 1: Logging into Docker Hub ---"
     - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USER" --password-stdin
-    - docker push $DOCKER_USER/sre-app:latest
+    
+    - echo "--- Phase 2: Building the Image (Step 2 of Case Study) ---"
+    - docker build -t ${DOCKER_USER}/sre-app:latest .
+    
+    - echo "--- Phase 3: Verifying Local Images (Step 3 of Case Study) ---"
+    - docker images
+    
+    - echo "--- Phase 4: Pushing to Registry (Step 4 of Case Study) ---"
+    - docker push ${DOCKER_USER}/sre-app:latest
