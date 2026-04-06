@@ -40,9 +40,9 @@ push_job:
 
 deploy_job:
   stage: deploy
-  image:
-    name: bitnami/kubectl:latest
-    entrypoint: [""] # <--- THIS IS THE KEY: It clears the "kubectl only" restriction
+  image: 
+    name: line/kubectl-kustomize:latest # <--- This image has both AWS and Kubectl
+    entrypoint: [""]
   script:
     - kubectl apply -f deployment.yaml -n monitoring
     - kubectl rollout restart deployment sre-app-deployment -n monitoring
