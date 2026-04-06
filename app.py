@@ -32,7 +32,7 @@ logger.addHandler(async_handler)
 def hello_sre():
     # This sends a "shout-out" to Logstash every time someone visits the page
     logger.info("Homepage was accessed", extra={'status': 'live', 'version': '1.1'})
-    return "<h1>SRE Case Study: CI/CD Pipeline is Live! EDIT AWAYYYYYY</h1>"
+    return "<h1>SRE Case Study: CI/CD Pipeline is Live! LETS DO IT!</h1>"
 
 @app.route('/health')
 def health_check():
