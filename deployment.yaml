@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sre-app-deployment
+  namespace: monitoring
+spec:
+  replicas: 2 # High Availability: If one node fails, the other stays up!
+  selector:
+    matchLabels:
+      app: sre-app
+  template:
+    metadata:
+      labels:
+        app: sre-app
+    spec:
+      containers:
+      - name: sre-app
+        image: lucascummings/sre-app:latest
+        ports:
+        - containerPort: 5000 # The port your Python app runs on
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: sre-app-service
+  namespace: monitoring
+  labels: 
+    app: sre-app
+spec:
+  type: LoadBalancer # This tells AWS to give you a real Public URL
+  selector:
+    app: sre-app
+  ports:
+    - protocol: TCP
+      port: 80 # The port the world uses
+      targetPort: 5000 # The port the app uses
+      name: http
