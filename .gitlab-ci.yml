@@ -2,6 +2,7 @@ stages:
   - build
   - test
   - push
+  - deploy
 
 # Step 2: Build
 build_job:
@@ -36,3 +37,10 @@ push_job:
     - docker build -t ${DOCKER_USER}/sre-app:latest .
     - docker push ${DOCKER_USER}/sre-app:latest
     - echo "Image successfully pushed to Docker Hub!"
+
+deploy_job:
+  stage: deploy
+  script:
+    - kubectl config use-context <your-cluster-context>
+    - kubectl apply -f deployment.yaml -n monitoring
+    - kubectl rollout restart deployment sre-app-deployment -n monitoring
