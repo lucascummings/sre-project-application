@@ -1,0 +1,17 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: sre-app-monitor
+  namespace: monitoring
+  labels:
+    release: monitoring # Must match your helm install name
+spec:
+  selector:
+    matchLabels:
+      app: sre-app # Must match the label in your deployment.yaml
+  namespaceSelector:
+    matchNames:
+      - default
+  endpoints:
+  - port: http
+    path: /metrics

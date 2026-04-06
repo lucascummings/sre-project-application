@@ -18,3 +18,5 @@ EXPOSE 5000
 
 # Step 7: Define the command to run the app
 CMD ["python", "app.py"]
+
+#test
