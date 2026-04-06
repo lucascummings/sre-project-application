@@ -13,10 +13,8 @@ app = Flask(__name__)
 metrics = PrometheusMetrics(app)
 
 # --- ZONE 3: LOGGING SECTION ---
-# Use the full DNS name of the headless service
-logstash_host = 'logstash-logstash-headless.monitoring.svc.cluster.local' 
-# Headless services for Logstash typically listen on 9600 for API/Data
-logstash_port = 9600
+logstash_host = 'logstash-manual.monitoring.svc.cluster.local'
+logstash_port = 5044
 
 logger = logging.getLogger('flask-app-logger')
 logger.setLevel(logging.INFO)
