@@ -40,8 +40,7 @@ push_job:
 
 deploy_job:
   stage: deploy
-  image: bitnami/kubectl:latest  # <--- THIS IS CRITICAL
+  image: bitnami/kubectl:latest
   script:
-    - kubectl config use-context <your-cluster-context>
     - kubectl apply -f deployment.yaml -n monitoring
     - kubectl rollout restart deployment sre-app-deployment -n monitoring
