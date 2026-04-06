@@ -14,7 +14,7 @@ metrics = PrometheusMetrics(app)
 
 # --- ZONE 3: LOGGING SECTION (THE NEW PART) ---
 # Paste this block here. It defines HOW and WHERE logs are sent.
-logstash_host = 'logstash-logstash' 
+logstash_host = 'logstash-logstash.monitoring.svc.cluster.local'
 logstash_port = 5044
 
 logger = logging.getLogger('flask-app-logger')
