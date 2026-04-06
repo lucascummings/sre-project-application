@@ -13,7 +13,7 @@ app = Flask(__name__)
 metrics = PrometheusMetrics(app)
 
 # --- ZONE 3: LOGGING SECTION ---
-logstash_host = 'logstash-manual.monitoring.svc.cluster.local'
+logstash_host = '10.0.1.250'
 logstash_port = 5044
 
 logger = logging.getLogger('flask-app-logger')
