@@ -41,8 +41,14 @@ push_job:
 deploy_job:
   stage: deploy
   image: 
-    name: line/kubectl-kustomize:latest # <--- This image has both AWS and Kubectl
+    name: amazon/aws-cli:latest
     entrypoint: [""]
   script:
+    # 1. Install kubectl (since the Amazon image only has aws-cli)
+    - curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+    - chmod +x kubectl
+    - mv kubectl /usr/local/bin/
+    # 2. Use the credentials and the KUBECONFIG we added
+    - export KUBECONFIG=$KUBECONFIG
     - kubectl apply -f deployment.yaml -n monitoring
     - kubectl rollout restart deployment sre-app-deployment -n monitoring
