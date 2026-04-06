@@ -12,9 +12,10 @@ app = Flask(__name__)
 # Keep this exactly as it is.
 metrics = PrometheusMetrics(app)
 
-# --- ZONE 3: LOGGING SECTION (THE NEW PART) ---
-# Paste this block here. It defines HOW and WHERE logs are sent.
+# --- ZONE 3: LOGGING SECTION ---
+# Use the full DNS name of the headless service
 logstash_host = 'logstash-logstash-headless.monitoring.svc.cluster.local' 
+# Headless services for Logstash typically listen on 9600 for API/Data
 logstash_port = 9600
 
 logger = logging.getLogger('flask-app-logger')
