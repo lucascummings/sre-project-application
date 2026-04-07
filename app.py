@@ -13,8 +13,10 @@ app = Flask(__name__)
 metrics = PrometheusMetrics(app)
 
 # --- ZONE 3: LOGGING SECTION ---
-logstash_host = '10.0.1.250'
-logstash_port = 5044
+# Use the full DNS name of the headless service
+logstash_host = 'logstash-logstash-headless.monitoring.svc.cluster.local' 
+# Headless services for Logstash typically listen on 9600 for API/Data
+logstash_port = 9600
 
 logger = logging.getLogger('flask-app-logger')
 logger.setLevel(logging.INFO)
@@ -31,7 +33,7 @@ logger.addHandler(async_handler)
 def hello_sre():
     # This sends a "shout-out" to Logstash every time someone visits the page
     logger.info("Homepage was accessed", extra={'status': 'live', 'version': '1.1'})
-    return "<h1>SRE Case Study: CI/CD Pipeline is Live! LETS DO IT!</h1>"
+    return "<h1>SRE Case Study: CI/CD Pipeline is Live! THIS IS SO HARD!</h1>"
 
 @app.route('/health')
 def health_check():
