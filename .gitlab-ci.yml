@@ -44,11 +44,15 @@ deploy_job:
     name: amazon/aws-cli:latest
     entrypoint: [""]
   script:
-    # 1. Install kubectl (since the Amazon image only has aws-cli)
+    # 1. Install kubectl
     - curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
     - chmod +x kubectl
     - mv kubectl /usr/local/bin/
-    # 2. Use the credentials and the KUBECONFIG we added
-    - export KUBECONFIG=$KUBECONFIG
+    
+    # 2. DYNAMIC AUTH: This is the magic line. 
+    # It fetches the CURRENT endpoint from AWS using your IAM keys.
+    - aws eks update-kubeconfig --region us-east-1 --name sre-project-cluster
+    
+    # 3. Apply and Restart
     - kubectl apply -f deployment.yaml -n monitoring
     - kubectl rollout restart deployment sre-app-deployment -n monitoring
